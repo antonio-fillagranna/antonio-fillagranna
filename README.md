@@ -1,52 +1,37 @@
-<h2 align="left">Hi 👋! My name is Antônio, but you can call me Toni. I'm a Fullstack developer with emphasis on Back-end. I'm currently working at a top 3 tech company in my country. I'm from Blumenau-SC, Brazil.</h2>
+# QIC Assessment — Melhoria 372
 
-###
+Liberação automática das perguntas do QIC conforme o contrato do cliente, com override do executivo, e pré-preenchimento do **Mapeamento da necessidade** a partir da **Consulta Cliente**.
 
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=antonio-fillagranna&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=true&count_private=true&disable_animations=false&theme=dracula&locale=en&hide_border=false" height="150" alt="stats graph"  />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=antonio-fillagranna&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=5&theme=dracula&hide_border=false" height="150" alt="languages graph"  />
-</div>
+## Regras
 
-###
+### Liberação por contrato
+- Módulo em **MANUT**, **LUT** ou **CDU** → libera a pergunta de migração (ex.: HCM → “Vai realizar a migração do HCM?”).
+- O executivo pode **liberar** ou **ocultar** módulos manualmente.
 
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" height="30" alt="java logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" height="30" alt="spring logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" height="30" alt="postgresql logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" height="30" alt="mysql logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="30" alt="python logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" height="30" alt="angularjs logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="30" alt="javascript logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="30" alt="html5 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="30" alt="css3 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" height="30" alt="csharp logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" height="30" alt="mongodb logo"  />
-</div>
+### Dimensionamento da infra (Mapeamento da necessidade)
+- Fluxo: **Consulta clientes → Qualificações → Assessment → Mapeamento da necessidade**.
+- Campos de dimensionamento são validados contra a Consulta Cliente.
+- Quando o dado já existe, vem **pré-preenchido automaticamente**, com aviso claro na tela (“Pré-preenchido pela Consulta Cliente”).
+- Sem dado na Consulta, o campo fica vazio para preenchimento manual.
+- Alterações manuais ficam marcadas e podem ser restauradas ao valor da Consulta.
 
-###
+## Como rodar
 
-<div align="left">
-  <img src="https://img.shields.io/static/v1?message=Whatsapp&logo=whatsapp&label=&color=25D366&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="whatsapp logo"  />
-  <img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=D14836&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="gmail logo"  />
-  <img src="https://img.shields.io/static/v1?message=Discord&logo=discord&label=&color=7289DA&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="discord logo"  />
-  <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="linkedin logo"  />
-  <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="instagram logo"  />
-</div>
+```bash
+npm install
+npm run dev
+```
 
-###
+```bash
+npm test
+npm run build
+```
 
-<br clear="both">
+## Telas
 
-<img src="https://raw.githubusercontent.com/antonio-fillagranna/antonio-fillagranna/output/snake.svg" alt="Snake animation" />
+- `/consulta` — Consulta clientes (contrato + infra cadastrada)
+- `/executivo` — liberar/ocultar módulos
+- `/assessment` — perguntas de migração + mapeamento da necessidade
+- `/` — visão geral
 
-###
+Dados de demonstração em `src/lib/data.ts` (Alpha com infra completa, Beta parcial, Gamma vazia).
