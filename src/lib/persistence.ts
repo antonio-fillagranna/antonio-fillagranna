@@ -14,14 +14,13 @@ export const DEFAULT_PERSISTED: Persisted = {
   respostasByCliente: {},
 };
 
-let memory: Persisted = DEFAULT_PERSISTED;
+let cachedRaw: string | null = null;
+let cachedSnapshot: Persisted = DEFAULT_PERSISTED;
 const listeners = new Set<() => void>();
 
-function readFromStorage(): Persisted {
-  if (typeof window === "undefined") return DEFAULT_PERSISTED;
+function parsePersisted(raw: string | null): Persisted {
+  if (!raw) return DEFAULT_PERSISTED;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_PERSISTED;
     const parsed = JSON.parse(raw) as Persisted;
     return {
       clienteId: parsed.clienteId || DEFAULT_PERSISTED.clienteId,
@@ -33,10 +32,23 @@ function readFromStorage(): Persisted {
   }
 }
 
+function readRaw(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Snapshot estável: só troca de referência quando o conteúdo muda. */
 export function getPersistedSnapshot(): Persisted {
   if (typeof window === "undefined") return DEFAULT_PERSISTED;
-  memory = readFromStorage();
-  return memory;
+  const raw = readRaw();
+  if (raw === cachedRaw) return cachedSnapshot;
+  cachedRaw = raw;
+  cachedSnapshot = parsePersisted(raw);
+  return cachedSnapshot;
 }
 
 export function getServerPersistedSnapshot(): Persisted {
@@ -45,13 +57,26 @@ export function getServerPersistedSnapshot(): Persisted {
 
 export function subscribePersisted(listener: () => void): () => void {
   listeners.add(listener);
-  return () => listeners.delete(listener);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) listener();
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", onStorage);
+  }
+  return () => {
+    listeners.delete(listener);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("storage", onStorage);
+    }
+  };
 }
 
 export function writePersisted(next: Persisted): void {
-  memory = next;
+  const raw = JSON.stringify(next);
+  cachedRaw = raw;
+  cachedSnapshot = next;
   if (typeof window !== "undefined") {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    window.localStorage.setItem(STORAGE_KEY, raw);
   }
   listeners.forEach((l) => l());
 }
