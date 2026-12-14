@@ -92,11 +92,12 @@ export function MapeamentoForm() {
         <p>
           {resumoInfra.daConsulta > 0 ? (
             <>
-              <span className="badge ok">{resumoInfra.daConsulta}</span> campo
-              {resumoInfra.daConsulta === 1 ? "" : "s"} veio
-              {resumoInfra.daConsulta === 1 ? "" : "ram"} da Consulta Cliente.
-              Revise antes de confirmar — executivos e clientes costumam errar
-              esses dados quando digitam de novo.
+              <span className="badge ok">{resumoInfra.daConsulta}</span>{" "}
+              {resumoInfra.daConsulta === 1
+                ? "campo veio"
+                : "campos vieram"}{" "}
+              da Consulta Cliente. Revise antes de confirmar — executivos e
+              clientes costumam errar esses dados quando digitam de novo.
             </>
           ) : (
             <>
