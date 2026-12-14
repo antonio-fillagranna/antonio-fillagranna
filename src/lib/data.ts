@@ -1,6 +1,6 @@
-import type { Cliente, PerguntaMigracao } from "./types";
+import type { Cliente, PerguntaDimensionamento, PerguntaMigracao } from "./types";
 
-/** Clientes de demonstração com visões distintas de contrato. */
+/** Clientes de demonstração com visões distintas de contrato e Consulta Cliente. */
 export const CLIENTES: Cliente[] = [
   {
     id: "cli-alpha",
@@ -13,6 +13,16 @@ export const CLIENTES: Cliente[] = [
       { codigo: "FLUIG", nome: "Fluig", modalidade: "LIC" },
       { codigo: "FISCAL", nome: "Fiscal", modalidade: "CDU" },
     ],
+    consultaInfra: {
+      usuarios: "320",
+      usuariosSimultaneos: "85",
+      empresas: "4",
+      ambiente: "hibrido",
+      bancoDados: "SQL Server 2019",
+      storageGb: "1200",
+      servidores: "6",
+      versaoAtual: "12.1.33",
+    },
   },
   {
     id: "cli-beta",
@@ -25,6 +35,12 @@ export const CLIENTES: Cliente[] = [
       { codigo: "CRM", nome: "CRM", modalidade: "ASSIN" },
       { codigo: "HCM", nome: "HCM", modalidade: "LIC" },
     ],
+    consultaInfra: {
+      usuarios: "140",
+      ambiente: "on-premise",
+      bancoDados: "Oracle 19c",
+      // demais campos ausentes → cliente/executivo preenche no Assessment
+    },
   },
   {
     id: "cli-gamma",
@@ -36,6 +52,7 @@ export const CLIENTES: Cliente[] = [
       { codigo: "RMS", nome: "RM Sistemas", modalidade: "MANUT" },
       { codigo: "FLUIG", nome: "Fluig", modalidade: "LUT" },
     ],
+    consultaInfra: {},
   },
 ];
 
@@ -84,6 +101,88 @@ export const PERGUNTAS: PerguntaMigracao[] = [
   },
 ];
 
+/** Perguntas de dimensionamento da infra no Mapeamento da necessidade. */
+export const PERGUNTAS_INFRA: PerguntaDimensionamento[] = [
+  {
+    id: "infra-usuarios",
+    campo: "usuarios",
+    texto: "Quantidade de usuários",
+    tipo: "number",
+    ajuda: "Total de usuários nominais do ambiente.",
+  },
+  {
+    id: "infra-simultaneos",
+    campo: "usuariosSimultaneos",
+    texto: "Usuários simultâneos",
+    tipo: "number",
+    ajuda: "Pico estimado de sessão simultânea.",
+  },
+  {
+    id: "infra-empresas",
+    campo: "empresas",
+    texto: "Quantidade de empresas / filiais",
+    tipo: "number",
+  },
+  {
+    id: "infra-ambiente",
+    campo: "ambiente",
+    texto: "Ambiente atual",
+    tipo: "select",
+    opcoes: [
+      { value: "on-premise", label: "On-premise" },
+      { value: "cloud", label: "Cloud" },
+      { value: "hibrido", label: "Híbrido" },
+    ],
+  },
+  {
+    id: "infra-banco",
+    campo: "bancoDados",
+    texto: "Banco de dados",
+    tipo: "text",
+  },
+  {
+    id: "infra-storage",
+    campo: "storageGb",
+    texto: "Storage estimado (GB)",
+    tipo: "number",
+  },
+  {
+    id: "infra-servidores",
+    campo: "servidores",
+    texto: "Quantidade de servidores",
+    tipo: "number",
+  },
+  {
+    id: "infra-versao",
+    campo: "versaoAtual",
+    texto: "Versão atual do produto",
+    tipo: "text",
+  },
+];
+
+export const INFRA_LABELS: Record<string, string> = {
+  usuarios: "Usuários",
+  usuariosSimultaneos: "Usuários simultâneos",
+  empresas: "Empresas / filiais",
+  ambiente: "Ambiente",
+  bancoDados: "Banco de dados",
+  storageGb: "Storage (GB)",
+  servidores: "Servidores",
+  versaoAtual: "Versão atual",
+};
+
 export function getCliente(id: string): Cliente | undefined {
   return CLIENTES.find((c) => c.id === id);
+}
+
+export function formatInfraValor(campo: string, valor: string): string {
+  if (campo === "ambiente") {
+    const map: Record<string, string> = {
+      "on-premise": "On-premise",
+      cloud: "Cloud",
+      hibrido: "Híbrido",
+    };
+    return map[valor] ?? valor;
+  }
+  return valor;
 }

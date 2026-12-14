@@ -1,24 +1,31 @@
 "use client";
 
 import { AssessmentForm } from "@/components/AssessmentForm";
+import { FlowBreadcrumb } from "@/components/FlowBreadcrumb";
+import { MapeamentoForm } from "@/components/MapeamentoForm";
 import { useAssessment } from "@/context/AssessmentContext";
 
 export default function AssessmentPage() {
-  const { cliente, perguntasVisiveis } = useAssessment();
+  const { cliente, perguntasVisiveis, resumoInfra } = useAssessment();
 
   return (
     <div className="stack">
+      <FlowBreadcrumb current="Mapeamento da necessidade" />
       <section className="hero">
-        <p className="eyebrow">Visão cliente</p>
+        <p className="eyebrow">Qualificações · Assessment</p>
         <h1>Assessment QIC</h1>
         <p>
-          {cliente.nome} responde apenas às {perguntasVisiveis.length} pergunta
-          {perguntasVisiveis.length === 1 ? "" : "s"} liberada
-          {perguntasVisiveis.length === 1 ? "" : "s"} pelo contrato ou pelo
-          executivo — sem misturar produtos não contratados.
+          Em {cliente.nome}: {perguntasVisiveis.length} pergunta
+          {perguntasVisiveis.length === 1 ? "" : "s"} de migração liberada
+          {perguntasVisiveis.length === 1 ? "" : "s"} pelo contrato, e{" "}
+          {resumoInfra.daConsulta} campo
+          {resumoInfra.daConsulta === 1 ? "" : "s"} de dimensionamento já
+          trazido
+          {resumoInfra.daConsulta === 1 ? "" : "s"} da Consulta Cliente.
         </p>
       </section>
       <AssessmentForm />
+      <MapeamentoForm />
     </div>
   );
 }

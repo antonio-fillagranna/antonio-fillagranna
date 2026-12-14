@@ -495,6 +495,134 @@ strong {
   font-size: 0.88rem;
 }
 
+.breadcrumb {
+  margin: 0 0 0.35rem;
+}
+
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-deep);
+}
+
+.breadcrumb .active span {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.breadcrumb .sep {
+  opacity: 0.55;
+}
+
+.consulta-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.consulta-item {
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.prefill-banner {
+  margin: 1rem 0 1.15rem;
+  padding: 0.95rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(27, 107, 69, 0.28);
+  background: linear-gradient(135deg, var(--ok-soft), #fff);
+}
+
+.prefill-banner p {
+  margin: 0.4rem 0 0;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.prefill-banner .badge {
+  margin-right: 0.25rem;
+}
+
+.question.prefilled {
+  border-color: rgba(27, 107, 69, 0.28);
+  background: linear-gradient(90deg, rgba(216, 240, 227, 0.55), #fff);
+}
+
+.question.edited {
+  border-color: rgba(138, 79, 18, 0.28);
+  background: linear-gradient(90deg, rgba(244, 229, 204, 0.45), #fff);
+}
+
+.field-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.field-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+
+.field-control {
+  margin-top: 0.85rem;
+}
+
+.field-control input,
+.field-control select {
+  width: min(100%, 360px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+
+.field-control input:focus,
+.field-control select:focus {
+  outline: 2px solid rgba(21, 111, 122, 0.35);
+  border-color: var(--accent);
+}
+
+.linkish {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent-deep);
+  font: inherit;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.badge.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -522,7 +650,8 @@ strong {
 
   .grid-2,
   .cliente-meta,
-  .stat-strip {
+  .stat-strip,
+  .consulta-grid {
     grid-template-columns: 1fr;
   }
 

@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { useAssessment } from "@/context/AssessmentContext";
 
 const NAV = [
-  { href: "/", label: "Visão geral" },
+  { href: "/consulta", label: "Consulta clientes" },
   { href: "/executivo", label: "Executivo" },
-  { href: "/assessment", label: "Assessment cliente" },
+  { href: "/assessment", label: "Assessment" },
+  { href: "/", label: "Visão geral" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -21,7 +22,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="brand">
             QIC Assessment
           </Link>
-          <p className="brand-tag">Melhoria 372 · liberação por contrato</p>
+          <p className="brand-tag">
+            Melhoria 372 · contrato + pré-preenchimento da Consulta
+          </p>
         </div>
 
         <nav className="nav" aria-label="Principal">

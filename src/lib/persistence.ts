@@ -4,6 +4,8 @@ export type Persisted = {
   clienteId: string;
   overridesByCliente: Record<string, OverridesMap>;
   respostasByCliente: Record<string, RespostasMap>;
+  /** Overrides manuais do mapeamento de infra (por cima da Consulta Cliente). */
+  infraByCliente: Record<string, RespostasMap>;
 };
 
 export const STORAGE_KEY = "qic-assessment-372";
@@ -12,6 +14,7 @@ export const DEFAULT_PERSISTED: Persisted = {
   clienteId: "cli-alpha",
   overridesByCliente: {},
   respostasByCliente: {},
+  infraByCliente: {},
 };
 
 let cachedRaw: string | null = null;
@@ -26,6 +29,7 @@ function parsePersisted(raw: string | null): Persisted {
       clienteId: parsed.clienteId || DEFAULT_PERSISTED.clienteId,
       overridesByCliente: parsed.overridesByCliente ?? {},
       respostasByCliente: parsed.respostasByCliente ?? {},
+      infraByCliente: parsed.infraByCliente ?? {},
     };
   } catch {
     return DEFAULT_PERSISTED;

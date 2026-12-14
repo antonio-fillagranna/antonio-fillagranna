@@ -28,12 +28,27 @@ export interface ModuloContrato {
   modalidade: Modalidade;
 }
 
+/** Dados já cadastrados na Consulta Cliente (fonte para pré-preenchimento). */
+export type CampoInfra =
+  | "usuarios"
+  | "usuariosSimultaneos"
+  | "empresas"
+  | "ambiente"
+  | "bancoDados"
+  | "storageGb"
+  | "servidores"
+  | "versaoAtual";
+
+export type ConsultaInfra = Partial<Record<CampoInfra, string>>;
+
 export interface Cliente {
   id: string;
   nome: string;
   cnpj: string;
   executivo: string;
   modulos: ModuloContrato[];
+  /** Infraestrutura já conhecida na Consulta Cliente (pode ser parcial). */
+  consultaInfra: ConsultaInfra;
 }
 
 export interface PerguntaMigracao {
@@ -42,6 +57,19 @@ export interface PerguntaMigracao {
   texto: string;
   ajuda?: string;
 }
+
+export type TipoPerguntaInfra = "number" | "text" | "select";
+
+export interface PerguntaDimensionamento {
+  id: string;
+  campo: CampoInfra;
+  texto: string;
+  tipo: TipoPerguntaInfra;
+  opcoes?: { value: string; label: string }[];
+  ajuda?: string;
+}
+
+export type OrigemResposta = "consulta" | "manual" | "vazio";
 
 export type RespostasMap = Record<string, string>;
 

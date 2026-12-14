@@ -6,7 +6,7 @@ import { useAssessment } from "@/context/AssessmentContext";
 import { modalidadeLiberaPergunta } from "@/lib/liberacao";
 
 export default function HomePage() {
-  const { cliente, perguntasVisiveis, overrides } = useAssessment();
+  const { cliente, perguntasVisiveis, overrides, resumoInfra } = useAssessment();
 
   const modulosQueLiberam = cliente.modulos.filter((m) =>
     modalidadeLiberaPergunta(m.modalidade),
@@ -19,18 +19,19 @@ export default function HomePage() {
     <>
       <section className="hero">
         <p className="eyebrow">Melhoria 372</p>
-        <h1>QIC liberado pela visão do contrato</h1>
+        <h1>QIC certo para o contrato — e infra já preenchida</h1>
         <p>
-          Clientes deixam de ver perguntas de produtos que não contrataram.
-          Módulos em MANUT, LUT ou CDU liberam automaticamente a migração no
-          Assessment; o executivo ainda pode liberar ou ocultar módulos.
+          Libera perguntas de migração só para módulos contratados (MANUT, LUT,
+          CDU) e, no Mapeamento da necessidade, traz o dimensionamento da
+          infraestrutura automaticamente quando a Consulta Cliente já tem o
+          dado — com aviso claro na tela para evitar preenchimento errado.
         </p>
         <div className="cta-row">
-          <Link href="/executivo" className="btn primary">
-            Painel do executivo
+          <Link href="/consulta" className="btn primary">
+            Abrir Consulta clientes
           </Link>
-          <Link href="/assessment" className="btn ghost">
-            Ver Assessment do cliente
+          <Link href="/assessment#mapeamento" className="btn ghost">
+            Ver Mapeamento da necessidade
           </Link>
         </div>
       </section>
@@ -42,11 +43,11 @@ export default function HomePage() {
         </div>
         <div className="stat">
           <strong>{perguntasVisiveis.length}</strong>
-          <span>perguntas visíveis ao cliente</span>
+          <span>perguntas de migração visíveis</span>
         </div>
         <div className="stat">
-          <strong>{overridesAtivos}</strong>
-          <span>overrides manuais do executivo</span>
+          <strong>{resumoInfra.daConsulta}</strong>
+          <span>campos pré-preenchidos da Consulta</span>
         </div>
       </div>
 
@@ -54,14 +55,15 @@ export default function HomePage() {
         <ContratoPanel cliente={cliente} />
         <section className="panel" aria-labelledby="preview-title">
           <div className="panel-head">
-            <h2 id="preview-title">Prévia das perguntas</h2>
+            <h2 id="preview-title">Prévia do Assessment</h2>
             <p>
-              O que o cliente {cliente.nome} verá agora no Assessment QIC.
+              Migração liberada + dimensionamento com origem na Consulta
+              Cliente.
             </p>
           </div>
           {perguntasVisiveis.length === 0 ? (
             <div className="empty-state">
-              <p>Nenhuma pergunta liberada neste momento.</p>
+              <p>Nenhuma pergunta de migração liberada neste momento.</p>
             </div>
           ) : (
             <ul className="summary-list">
@@ -73,6 +75,10 @@ export default function HomePage() {
               ))}
             </ul>
           )}
+          <p className="motivo" style={{ marginTop: "0.9rem" }}>
+            Overrides manuais do executivo: {overridesAtivos}. Campos de infra
+            ainda vazios: {resumoInfra.vazios}.
+          </p>
         </section>
       </div>
     </>
